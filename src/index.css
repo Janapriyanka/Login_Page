@@ -1,0 +1,304 @@
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+ 
+body {
+  font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  background: #000;
+  color: #fff;
+  min-height: 100vh;
+}
+ 
+/* ── HERO ── */
+.hero {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: #000;
+}
+ 
+.hero-bg {
+  position: absolute;
+  inset: 0;
+  background-image: url('https://assets.nflxext.com/ffe/siteui/vlv3/9db4a95d-d2c7-4c41-8f63-d4bf13b1d03c/f9b0f4da-fc4a-473c-a0b6-8aed3bd79f95/IN-en-20231009-popsignuptwoweeks-perspective_alpha_website_large.jpg');
+  background-size: cover;
+  background-position: center;
+  opacity: 0.5;
+}
+ 
+.hero-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to bottom, rgba(0,0,0,0.6) 0%, rgba(0,0,0,0.4) 50%, rgba(0,0,0,0.8) 100%);
+}
+ 
+/* ── NAV ── */
+.navbar {
+  position: relative;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 18px 56px;
+}
+ 
+.logo {
+  font-size: 2.4rem;
+  font-weight: 900;
+  color: #e50914;
+  letter-spacing: -1px;
+  font-style: italic;
+  text-decoration: none;
+}
+ 
+/* ── LOGIN CARD ── */
+.content {
+  position: relative;
+  z-index: 10;
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem;
+}
+ 
+.login-card {
+  background: rgba(0, 0, 0, 0.75);
+  border-radius: 4px;
+  padding: 60px 68px 40px;
+  width: 100%;
+  max-width: 450px;
+}
+ 
+.login-card h1 {
+  font-size: 2rem;
+  font-weight: 700;
+  margin-bottom: 28px;
+}
+ 
+/* ── ALERT ── */
+.alert {
+  padding: 10px 16px;
+  border-radius: 4px;
+  font-size: 14px;
+  margin-bottom: 16px;
+}
+.alert-error   { background: #e87c03; color: #fff; }
+.alert-success { background: #2bb037; color: #fff; }
+ 
+/* ── FORM ── */
+.form-group {
+  position: relative;
+  margin-bottom: 16px;
+}
+ 
+.form-group input {
+  width: 100%;
+  height: 50px;
+  padding: 16px 16px 0;
+  background: #333;
+  border: none;
+  border-bottom: 2px solid transparent;
+  border-radius: 4px;
+  color: #fff;
+  font-size: 16px;
+  outline: none;
+  transition: background 0.2s, border-color 0.2s;
+}
+ 
+.form-group input:focus {
+  background: #454545;
+  border-bottom-color: #e50914;
+}
+ 
+.has-error input {
+  background: #4b3928;
+  border-bottom-color: #e87c03;
+}
+ 
+.form-group label {
+  position: absolute;
+  left: 16px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #8c8c8c;
+  font-size: 16px;
+  pointer-events: none;
+  transition: all 0.2s ease;
+}
+ 
+.form-group input:focus ~ label,
+.form-group input.filled ~ label {
+  top: 12px;
+  transform: none;
+  font-size: 11px;
+}
+ 
+.field-error {
+  color: #e87c03;
+  font-size: 13px;
+  margin-top: 4px;
+}
+ 
+/* ── BUTTON ── */
+.btn-signin {
+  width: 100%;
+  height: 50px;
+  background: #e50914;
+  color: #fff;
+  border: none;
+  border-radius: 4px;
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+  margin-top: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.2s, transform 0.1s;
+}
+ 
+.btn-signin:hover:not(:disabled) { background: #f40612; }
+.btn-signin:active:not(:disabled) { transform: scale(0.98); }
+.btn-signin:disabled { background: #555; cursor: not-allowed; }
+ 
+.spinner {
+  width: 20px;
+  height: 20px;
+  border: 2px solid rgba(255,255,255,0.3);
+  border-top-color: #fff;
+  border-radius: 50%;
+  animation: spin 0.7s linear infinite;
+}
+ 
+@keyframes spin { to { transform: rotate(360deg); } }
+ 
+/* ── OPTIONS ROW ── */
+.options-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 16px;
+}
+ 
+.remember {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  color: #b3b3b3;
+  cursor: pointer;
+}
+.remember input { accent-color: #e50914; cursor: pointer; }
+ 
+.help-link {
+  color: #b3b3b3;
+  font-size: 13px;
+  cursor: pointer;
+}
+.help-link:hover { text-decoration: underline; }
+ 
+.signup-prompt {
+  margin-top: 40px;
+  font-size: 15px;
+  color: #737373;
+}
+.signup-prompt a { color: #fff; text-decoration: none; }
+.signup-prompt a:hover { text-decoration: underline; }
+ 
+.captcha-note {
+  font-size: 12px;
+  color: #8c8c8c;
+  margin-top: 16px;
+  line-height: 1.5;
+}
+ 
+/* ── DASHBOARD ── */
+.dashboard {
+  min-height: 100vh;
+  background: #141414;
+  display: flex;
+  flex-direction: column;
+}
+ 
+.dash-nav {
+  background: rgba(20,20,20,0.97);
+  padding: 18px 56px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid #333;
+}
+ 
+.user-badge {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+ 
+.avatar {
+  width: 38px;
+  height: 38px;
+  background: #e50914;
+  border-radius: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 15px;
+}
+ 
+.user-name { font-size: 14px; color: #e5e5e5; }
+ 
+.btn-signout {
+  background: transparent;
+  color: #b3b3b3;
+  border: 1px solid #555;
+  padding: 8px 20px;
+  border-radius: 4px;
+  font-size: 14px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+.btn-signout:hover { color: #fff; border-color: #fff; }
+ 
+.dash-content { flex: 1; padding: 60px 56px; }
+.dash-content h2 { font-size: 1.8rem; margin-bottom: 8px; }
+.dash-content p  { color: #b3b3b3; margin-bottom: 40px; }
+ 
+.profiles { display: flex; gap: 20px; flex-wrap: wrap; }
+ 
+.profile-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+}
+ 
+.profile-icon {
+  width: 90px;
+  height: 90px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 2.5rem;
+  transition: border 0.2s;
+}
+ 
+.profile-card:hover .profile-icon { outline: 3px solid #fff; }
+.profile-card span { font-size: 14px; color: #b3b3b3; }
+ 
+.add-profile {
+  background: #333;
+  border: 2px dashed #555;
+  color: #b3b3b3;
+  font-size: 2rem;
+}
+ 
+/* ── RESPONSIVE ── */
+@media (max-width: 600px) {
+  .navbar, .dash-nav { padding: 18px 24px; }
+  .login-card { padding: 40px 28px 24px; }
+  .dash-content { padding: 40px 24px; }
+}
