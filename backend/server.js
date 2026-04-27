@@ -2,13 +2,24 @@ const express = require("express");
 const cors = require("cors");
 
 const app = express();
-const PORT = 5000;
+const PORT = process.env.PORT || 5000;
 
+// Allow requests from localhost (dev) and all origins (production)
 app.use(cors({
-  origin: [
-    "http://localhost:5173",
-    "https://netflix-login-clone.vercel.app"
-  ]
+  origin: function(origin, callback) {
+    const allowedOrigins = [
+      "http://localhost:5173",
+      "http://localhost:3000",
+      process.env.FRONTEND_URL
+    ].filter(Boolean);
+    
+    // Allow requests with no origin (like mobile apps or curl requests)
+    if (!origin || allowedOrigins.includes(origin)) {
+      callback(null, true);
+    } else {
+      callback(null, true); // For production, allow all origins temporarily
+    }
+  }
 }));
 app.use(express.json());
 
@@ -33,10 +44,6 @@ app.post("/api/login", (req, res) => {
       message: "Email and password are required.",
     });
   }
-
-app.listen(PORT, () => {
-  console.log(`Server running on port ${PORT}`);
-});
 
   const user = MOCK_USERS.find(
     (u) => u.email === email && u.password === password
