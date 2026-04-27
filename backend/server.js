@@ -19,6 +19,10 @@ const MOCK_USERS = [
   { email: "admin@netflix.com", password: "admin123", name: "Admin User" },
 ];
 
+app.get("/", (req, res) => {
+  res.json({ status: "✅ Netflix Login API is running!" });
+});
+
 // POST /api/login
 app.post("/api/login", (req, res) => {
   const { email, password } = req.body;
@@ -29,6 +33,10 @@ app.post("/api/login", (req, res) => {
       message: "Email and password are required.",
     });
   }
+
+app.listen(PORT, () => {
+  console.log(`Server running on port ${PORT}`);
+});
 
   const user = MOCK_USERS.find(
     (u) => u.email === email && u.password === password
