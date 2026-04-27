@@ -2,9 +2,10 @@ const express = require("express");
 const cors = require("cors");
 
 const app = express();
-const PORT = 5000;
 
-app.use(cors({ origin: "http://localhost:5173" }));
+const PORT = process.env.PORT || 5000;
+
+app.use(cors());
 app.use(express.json());
 
 // Mock user database
@@ -36,7 +37,6 @@ app.post("/api/login", (req, res) => {
     });
   }
 
-  // Simulate a session token
   const token = Buffer.from(`${user.email}:${Date.now()}`).toString("base64");
 
   return res.status(200).json({
@@ -47,10 +47,7 @@ app.post("/api/login", (req, res) => {
   });
 });
 
+
 app.listen(PORT, () => {
-  console.log(`\n🚀 Netflix Login Backend running at http://localhost:${PORT}`);
-  console.log("\n📋 Mock credentials:");
-  console.log("   user@netflix.com  / password123");
-  console.log("   test@example.com  / test1234");
-  console.log("   admin@netflix.com / admin123\n");
+  console.log(`🚀 Server running on port ${PORT}`);
 });
